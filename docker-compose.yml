@@ -1,0 +1,37 @@
+# SysPet - Sh7ata the dolphin
+# Start everything:  docker compose up --build
+# Then open:         http://localhost:8080
+
+services:
+  collector:              # the senses: one line every 10 s into data/history.csv
+    build: ./collector
+    pid: host             # see all processes of the machine (needed for zombies)
+    read_only: true
+    environment:
+      TZ: Africa/Cairo
+      INTERVAL: 10
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  brain:                  # predicts the mood 30 min ahead into data/prediction.json
+    build: ./brain
+    read_only: true
+    environment:
+      TZ: Africa/Cairo
+    volumes:
+      - ./data:/data
+    depends_on:
+      - collector
+    restart: unless-stopped
+
+  web:                    # the face: http://localhost:8080
+    build: ./web
+    read_only: true
+    tmpfs:
+      - /tmp              # nginx needs one writable folder for its temp files
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/usr/share/nginx/html/data:ro
+    restart: unless-stopped
