@@ -1,0 +1,3 @@
+# runtime data (copy the lines you need into evidence/ instead)
+data/
+*.tmp
