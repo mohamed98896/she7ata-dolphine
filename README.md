@@ -9,7 +9,7 @@ a dolphin that lives on a web page. Operating Systems - Project 12.
 |-------------------|--------------|--------------|-------------|
 | Senses            | `collector/` | Mohamed Taha | done        |
 | Brain             | `brain/`     | Mohamed Taha | done        |
-| Face and skeleton | `web/`       | Mohamed Taha | done (report to do) |
+| Face and skeleton | `web/`       | Mohamed Taha | done        |
 | Guard dog         | `guard/`     | Mohamed Taha | to do       |
 
 Faces drawn by: Mohamed Taha (all seven).
@@ -19,6 +19,8 @@ Faces drawn by: Mohamed Taha (all seven).
 ```bash
 docker compose up --build     # then open http://localhost:8080
 ```
+
+The report of the last hour is at http://localhost:8080/report.html (link at the bottom of the page).
 
 ### Run one part alone
 
