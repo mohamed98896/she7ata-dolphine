@@ -12,3 +12,5 @@ Every use of an AI tool: what I asked, what I kept, what I changed.
 | 2026-12-19 | Claude | Bug: with 1 min of data the brain predicted memory 60% (really 40%) - noise looked like a trend | "learning" rule: no trend until half a window of history | - |
 | 2026-12-19 | Claude | Build the web page: 7 faces, live numbers, last 5 alerts, chart, whistle sound on mood change | `web/index.html`, `web/style.css`, `web/app.js`, `web/Dockerfile` | TODO |
 | 2026-12-19 | Claude | docker-compose.yml with collector, brain, web (non-root, read-only) | `docker-compose.yml` | TODO |
+| 2026-12-19 | Claude | Build the guard dog in bash: failed logins, new ports, unknown high-CPU processes, changed files (sha256sum); learn a baseline first, alert once per event | `guard/guard.sh`, `guard/Dockerfile`, `guard` service in `docker-compose.yml` | TODO |
+| 2026-12-19 | Claude | Bug: file check learned 0 files - busybox `find` has no `-false`, and `2>/dev/null` hid the error | build the `-prune` list without `-false` | - |

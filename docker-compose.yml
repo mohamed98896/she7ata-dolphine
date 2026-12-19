@@ -25,6 +25,25 @@ services:
       - collector
     restart: unless-stopped
 
+  guard:                  # the guard dog: failed logins, new ports, unknown high-CPU processes, changed files
+    build: ./guard
+    pid: host             # see all processes of the machine (check 3)
+    network_mode: host    # see the machine's listening ports, not only the container's (check 2)
+    read_only: true
+    group_add:
+      - "4"               # group "adm" may read /var/log/auth.log on Ubuntu; still not root
+    environment:
+      TZ: Africa/Cairo
+      INTERVAL: 30
+      WATCH: /watch /host/etc
+    volumes:
+      - ./data:/data                          # alerts.log + what the dog remembers (data/guard/)
+      - ./:/watch:ro                          # our own code: a changed script = alert (check 4)
+      - /etc/passwd:/host/etc/passwd:ro       # a new user account = alert (check 4)
+      - /etc/group:/host/etc/group:ro
+      - /var/log:/host/log:ro                 # auth log (check 1)
+    restart: unless-stopped
+
   web:                    # the face: http://localhost:8080
     build: ./web
     read_only: true
