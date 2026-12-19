@@ -9,3 +9,6 @@ Every use of an AI tool: what I asked, what I kept, what I changed.
 | 2026-12-19 | Claude | Fix: scripts wrote files relative to the current folder instead of the script folder | the `HERE=...` line in both scripts | - |
 | 2026-12-19 | Claude | Write the collector reading /proc, df, /sys; alert on threshold change | `collector/collector.sh`, `collector/Dockerfile` | TODO |
 | 2026-12-19 | Claude | Disk showed 1% inside Docker | watch `/data` (mounted from C:) instead of `/` | - |
+| 2026-12-19 | Claude | Bug: with 1 min of data the brain predicted memory 60% (really 40%) - noise looked like a trend | "learning" rule: no trend until half a window of history | - |
+| 2026-12-19 | Claude | Build the web page: 7 faces, live numbers, last 5 alerts, chart, whistle sound on mood change | `web/index.html`, `web/style.css`, `web/app.js`, `web/Dockerfile` | TODO |
+| 2026-12-19 | Claude | docker-compose.yml with collector, brain, web (non-root, read-only) | `docker-compose.yml` | TODO |
