@@ -180,3 +180,66 @@ canvas { width: 100%; height: 160px; }
 
 footer { text-align: center; padding: 0 0 40px; }
 footer a { color: white; }
+
+/* ================= the report (report.html) ================= */
+/* calm, light and printable: no moving sea, no mood colours */
+body.report { background: #e9f1f6; }
+body.report header { color: var(--text); max-width: 1200px; margin: 0 auto; }
+.actions { display: flex; gap: 10px; }
+body.report button, .btn {
+  border: 2px solid var(--sea-bottom);
+  color: var(--sea-bottom);
+  background: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+body.report button:hover, .btn:hover { background: #dbe9f2; }
+
+.report-main { display: flex; flex-direction: column; gap: 18px; }
+.period { margin: 0; color: var(--muted); }
+.center { text-align: center; }
+
+/* headline numbers */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.tile { background: white; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+.face-small { font-family: Consolas, monospace; font-size: 1.3rem; }
+
+/* small multiples: one chart per metric, same time axis */
+.charts { display: flex; flex-direction: column; gap: 6px; }
+.chart-title { font-size: 0.8rem; color: var(--muted); }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart .grid  { stroke: #e1e8ee; stroke-width: 1; }
+.chart .axis  { fill: var(--muted); font-size: 11px; }
+.chart .limit { stroke: #8a99a6; stroke-width: 1; stroke-dasharray: 4 4; }
+.chart .series { fill: none; stroke: #1a6fa8; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.chart .cross { stroke: #8a99a6; stroke-width: 1; }
+.chart .dot   { fill: #1a6fa8; stroke: white; stroke-width: 2; }
+.chart .hit   { fill: transparent; cursor: crosshair; }
+.tooltip { position: fixed; z-index: 10; pointer-events: none; background: white; border: 1px solid #d5dee5;
+           border-radius: 8px; padding: 6px 10px; font-size: 0.85rem; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+
+.two-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 18px; }
+.two-cols .card { overflow-x: auto; }   /* a wide table scrolls inside its card on a phone */
+@media (max-width: 600px) { .report-main, body.report header { padding-left: 12px; padding-right: 12px; } }
+
+/* tables */
+.table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.table th { text-align: left; font-size: 0.75rem; color: var(--muted); font-weight: 600; border-bottom: 2px solid #d5dee5; padding: 6px 8px; }
+.table td { border-bottom: 1px solid #e3e9ee; padding: 6px 8px; vertical-align: top; }
+.table tbody tr:hover { background: #f3f8fb; }
+.moods-table code { font-family: Consolas, monospace; font-weight: bold; white-space: nowrap; }
+.hbar { width: 120px; height: 10px; background: #e1e8ee; border-radius: 4px; overflow: hidden; }
+.hbar div { height: 100%; background: #1a6fa8; border-radius: 0 4px 4px 0; }
+details summary { cursor: pointer; font-weight: 600; }
+.scroll { max-height: 360px; overflow-y: auto; margin-top: 10px; }
+
+/* printing: no buttons, no shadows, keep cards whole, show every raw line */
+@media print {
+  body.report { background: white; }
+  .actions { display: none; }
+  .card, .tile { box-shadow: none; border: 1px solid #d5dee5; break-inside: avoid; }
+  .scroll { max-height: none; overflow: visible; }
+}

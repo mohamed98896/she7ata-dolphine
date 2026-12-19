@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sh7ata - report of the last hour</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="report">
+
+  <header>
+    <h1>Sh7ata's logbook <span class="sub">the last hour at sea</span></h1>
+    <div class="actions">
+      <a class="btn" href="index.html">Back to Sh7ata</a>
+      <button id="printBtn" type="button">Print / save as PDF</button>
+    </div>
+  </header>
+
+  <main class="report-main">
+    <p class="period" id="period">Reading the logbook...</p>
+
+    <!-- 1. the headline numbers -->
+    <section class="tiles" id="tiles"></section>
+
+    <!-- 2. one small chart per metric, same time axis, hover shows all three -->
+    <section class="card">
+      <h2>CPU, memory and disk over the hour <span class="small">dashed line = our limit, gaps = collector was stopped</span></h2>
+      <div class="charts" id="charts"></div>
+      <div class="tooltip" id="tooltip" hidden></div>
+    </section>
+
+    <div class="two-cols">
+      <!-- 3. min / average / max table -->
+      <section class="card">
+        <h2>Numbers</h2>
+        <table class="table" id="summary"></table>
+      </section>
+
+      <!-- 4. how long Sh7ata spent in each mood -->
+      <section class="card">
+        <h2>Time in each mood</h2>
+        <table class="table moods-table" id="moodTime"></table>
+        <p class="small">Each line of history.csv counts for one interval. Worried is a forecast, not a state, so it is counted as warnings.</p>
+      </section>
+    </div>
+
+    <!-- 5. alerts in this hour -->
+    <section class="card">
+      <h2>Alerts in this hour</h2>
+      <table class="table" id="alertTable"></table>
+    </section>
+
+    <!-- 6. the brain's latest prediction -->
+    <section class="card">
+      <h2>Brain: the next 30 minutes</h2>
+      <p id="prediction">No prediction yet.</p>
+    </section>
+
+    <!-- 7. every measurement, for anyone who wants the raw numbers -->
+    <details class="card">
+      <summary>All measurements of this hour (<span id="rowCount">0</span> lines from history.csv)</summary>
+      <div class="scroll"><table class="table" id="rawTable"></table></div>
+    </details>
+
+    <p class="small center" id="generated"></p>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>
