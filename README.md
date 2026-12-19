@@ -10,7 +10,7 @@ a dolphin that lives on a web page. Operating Systems - Project 12.
 | Senses            | `collector/` | Mohamed Taha | done        |
 | Brain             | `brain/`     | Mohamed Taha | done        |
 | Face and skeleton | `web/`       | Mohamed Taha | done        |
-| Guard dog         | `guard/`     | Mohamed Taha | to do       |
+| Guard dog         | `guard/`     | Mohamed Taha | done        |
 
 Faces drawn by: Mohamed Taha (all seven).
 
@@ -32,6 +32,20 @@ docker run -d --pid host --read-only -v "$PWD/data:/data" syspet-collector
 # brain: a prediction every 60 s into data/prediction.json
 docker build -t syspet-brain ./brain
 docker run -d --read-only -v "$PWD/data:/data" syspet-brain
+
+# guard dog: 4 checks every 30 s, alerts into data/alerts.log
+docker compose up -d --build guard
+docker compose logs -f guard
+```
+
+Make the guard dog bark (Sh7ata gets **Scared** for 5 minutes):
+
+```bash
+echo hi > guard/intruder.tmp                                     # changed files
+docker run -d --rm --name bark -p 9999:9999 alpine nc -lk -p 9999  # new listening port
+docker run -d --rm --name hog alpine sh -c 'yes > /dev/null'      # unknown high-CPU process
+docker stop bark hog; rm guard/intruder.tmp                       # clean up
+docker compose exec guard ./guard.sh --reset                     # forget the baseline, learn again
 ```
 
 Test the brain without real data: `bash brain/gen_synthetic.sh disk-filling && bash brain/brain.sh`
