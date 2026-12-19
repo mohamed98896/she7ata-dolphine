@@ -1,0 +1,182 @@
+/* Sh7ata - the sea changes colour with the mood */
+
+:root {
+  --sea-top: #0b6fa4;      /* changed per mood below */
+  --sea-bottom: #04324d;
+  --accent: #2fd3c4;
+  --card: rgba(255, 255, 255, 0.92);
+  --text: #0d2333;
+  --muted: #5b7080;
+}
+
+/* one colour set per mood: calm blue when happy, darker and redder when bad */
+body[data-mood="happy"]    { --sea-top: #1aa0d8; --sea-bottom: #04507a; --accent: #2fd3c4; }
+body[data-mood="tired"]    { --sea-top: #c98a1a; --sea-bottom: #5a3b06; --accent: #f0a020; }
+body[data-mood="hungry"]   { --sea-top: #d26a2c; --sea-bottom: #5c2608; --accent: #ff8a3d; }
+body[data-mood="feverish"] { --sea-top: #c83a3a; --sea-bottom: #4d0c0c; --accent: #ff5a5a; }
+body[data-mood="scared"]   { --sea-top: #6a4bc8; --sea-bottom: #1d0f45; --accent: #a58bff; }
+body[data-mood="worried"]  { --sea-top: #3a6fb0; --sea-bottom: #12284a; --accent: #7fb2ff; }
+body[data-mood="sleeping"] { --sea-top: #34445a; --sea-bottom: #0c121c; --accent: #9aa8bb; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: linear-gradient(var(--sea-top), var(--sea-bottom));
+  background-attachment: fixed;
+  transition: background 1s;
+  overflow-x: hidden;
+}
+
+/* moving waves at the bottom of the screen */
+.wave {
+  position: fixed;
+  left: -50%;
+  width: 200%;
+  height: 120px;
+  bottom: 0;
+  border-radius: 45%;
+  background: rgba(255, 255, 255, 0.07);
+  animation: wave 12s linear infinite;
+  z-index: 0;
+}
+.wave2 { bottom: -30px; animation-duration: 18s; animation-direction: reverse; }
+@keyframes wave { from { transform: translateX(0); } to { transform: translateX(25%); } }
+
+header, main, footer { position: relative; z-index: 1; }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 28px;
+  color: white;
+}
+h1 { margin: 0; font-size: 2rem; }
+.sub { font-weight: 400; font-size: 1rem; opacity: 0.8; }
+
+button {
+  border: 2px solid white;
+  background: transparent;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+button:hover { background: rgba(255, 255, 255, 0.15); }
+button.on { background: white; color: var(--sea-bottom); }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+  padding: 0 28px 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+h2 { margin: 0 0 12px; font-size: 1.05rem; }
+.small { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+
+/* ---------- the pet ---------- */
+.pet { grid-row: span 2; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+.face {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: clamp(2.2rem, 4.5vw, 4rem);   /* small enough for the longest face "~(o_o)>..." */
+  white-space: nowrap;
+  font-weight: bold;
+  margin: 10px 0;
+  color: var(--sea-bottom);
+  animation: swim 3s ease-in-out infinite;   /* Sh7ata bobs up and down */
+}
+body[data-mood="sleeping"] .face { animation-duration: 7s; opacity: 0.7; }
+body[data-mood="scared"] .face   { animation: shake 0.3s linear infinite; }
+@keyframes swim  { 50% { transform: translateY(-12px) rotate(-3deg); } }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+.bubble {
+  position: relative;
+  display: inline-block;
+  align-self: center;
+  background: white;
+  border: 2px solid var(--accent);
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 1.1rem;
+  max-width: 90%;
+}
+.bubble::after {          /* the little triangle under the speech bubble */
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  border: 6px solid transparent;
+  border-top-color: var(--accent);
+}
+.mood-name { font-size: 1.6rem; font-weight: 700; color: var(--sea-bottom); }
+.why { color: var(--muted); margin-top: 6px; }
+.stale { margin-top: 12px; padding: 8px; border-radius: 8px; background: #ffe4e4; color: #a01010; }
+
+/* ---------- mood list ---------- */
+.moods { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.mood {
+  border: 2px solid #d5dee5;
+  border-radius: 10px;
+  padding: 6px;
+  text-align: center;
+  opacity: 0.55;
+}
+.mood pre { margin: 0; font-family: Consolas, monospace; font-weight: bold; }
+.mood span { font-size: 0.8rem; }
+.mood.active { opacity: 1; border-color: var(--accent); background: #f0fbfa; transform: scale(1.05); }
+
+/* ---------- numbers ---------- */
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.metric { display: flex; flex-direction: column; }
+.label { font-size: 0.8rem; color: var(--muted); }
+.value { font-size: 1.5rem; font-weight: 700; }
+.bar { height: 6px; background: #e1e8ee; border-radius: 3px; overflow: hidden; }
+.bar div { height: 100%; width: 0; background: var(--accent); transition: width 0.6s; }
+.bar div.high { background: #e04040; }
+
+canvas { width: 100%; height: 160px; }
+.k-cpu { color: #e07a1f; }
+.k-mem { color: #1a8fd0; }
+
+.prediction b { font-size: 1.2rem; }
+
+/* ---------- alerts ---------- */
+.alerts { list-style: none; margin: 0; padding: 0; }
+.alerts li { padding: 7px 0; border-bottom: 1px solid #e3e9ee; font-size: 0.9rem; }
+.alerts li:last-child { border-bottom: none; }
+.tag {
+  display: inline-block;
+  min-width: 70px;
+  text-align: center;
+  padding: 1px 6px;
+  margin-right: 6px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  background: #607080;
+}
+.tag.HAPPY { background: #1a9c8c; }  .tag.TIRED { background: #c98a1a; }
+.tag.HUNGRY { background: #d26a2c; } .tag.FEVERISH { background: #c83a3a; }
+.tag.SCARED { background: #6a4bc8; } .tag.WORRIED { background: #3a6fb0; }
+.time { color: var(--muted); font-size: 0.8rem; }
+
+footer { text-align: center; padding: 0 0 40px; }
+footer a { color: white; }

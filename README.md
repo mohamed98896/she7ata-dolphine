@@ -9,12 +9,18 @@ a dolphin that lives on a web page. Operating Systems - Project 12.
 |-------------------|--------------|--------------|-------------|
 | Senses            | `collector/` | Mohamed Taha | done        |
 | Brain             | `brain/`     | Mohamed Taha | done        |
-| Face and skeleton | `web/`       | Mohamed Taha | in progress |
+| Face and skeleton | `web/`       | Mohamed Taha | done (report to do) |
 | Guard dog         | `guard/`     | Mohamed Taha | to do       |
 
 Faces drawn by: Mohamed Taha (all seven).
 
-## Run (for now, until docker-compose.yml exists)
+## Run
+
+```bash
+docker compose up --build     # then open http://localhost:8080
+```
+
+### Run one part alone
 
 ```bash
 # senses: one line every 10 s into data/history.csv
