@@ -61,6 +61,27 @@ See "The creature" above.
 A zombie is a finished process whose parent never collected its exit status;
 many zombies mean a buggy program, so Sh7ata gets **Feverish**.
 
+## F. Guard dog
+
+`guard/guard.sh` runs every 30 s. The **first round only learns** what is normal
+(stored in `data/guard/`), later rounds alert on anything new, **once** per thing:
+`date time|guard|SCARED|reason` in `data/alerts.log`. The page then shows Sh7ata **Scared** for 5 minutes.
+
+| Check | How | Alerts when |
+|-------|-----|-------------|
+| Failed logins | count lines matching `Failed password\|authentication failure\|Invalid user\|FAILED LOGIN` in `/var/log/auth.log` (or `/var/log/secure`) | the count grows |
+| New listening ports | `ss -Htuln` (protocol + address:port) | a port that is not in `ports.known` |
+| Unknown high-CPU process | two reads of `/proc/<pid>/stat` (utime + stime), 3 s apart | a process uses >= 50% of one core and its name is not in `ALLOWED_PROCS` |
+| Changed files | `sha256sum` of our own code (`/watch`) and the host's `/etc/passwd`, `/etc/group` | a file is new, changed or deleted |
+
+Container hardening: runs as user `guard` (uid 1000, not root), `read_only: true`, every host
+folder mounted `:ro`; the only writable folder is `data/`. It needs `pid: host` (to see the processes)
+and `network_mode: host` (to see the machine's ports, not only its own).
+
+Notes: Docker Desktop's VM has no auth log, so check 1 says "skipped" there; it works on real
+Linux (the container joins group `adm`, gid 4, to read the log). Processes started inside WSL
+are not seen by check 3 on Docker Desktop (different PID namespace); processes in containers are.
+
 ## E. Report style
 
 **TODO** - layout of the last-hour HTML report and its chart/table.
