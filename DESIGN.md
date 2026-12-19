@@ -63,4 +63,17 @@ many zombies mean a buggy program, so Sh7ata gets **Feverish**.
 
 ## E. Report style
 
-**TODO** - layout of the last-hour HTML report and its chart/table.
+`web/report.html` - **Sh7ata's logbook**, the hour that ends at the newest line of `history.csv`
+(so it also works on old data). Light background (it is meant to be read and printed, not to show a mood),
+built once when the page opens; "Print / save as PDF" prints it without the buttons.
+
+1. **Tiles:** average CPU, peak CPU (and when), average memory, disk now, number of alerts, the mood of most of the hour.
+2. **Chart:** three small line charts (CPU, memory, disk), all 0-100 % on the same time axis, with the
+   limit as a dashed line. One chart per metric instead of three lines in one chart, so no colours to tell apart.
+   Moving the mouse over any of them shows the same moment on all three. A gap in the line = the collector was stopped.
+3. **Table:** min / average / max / limit / minutes over the limit for every metric.
+4. **Time in each mood:** every line of history counts for one interval, with the same rules as the live page.
+   Worried is a forecast, so it is shown as the number of brain warnings.
+5. **Alerts of the hour**, the brain's latest prediction, and all raw lines (folded).
+
+The limits live in `web/common.js`, shared by the live page and the report.
