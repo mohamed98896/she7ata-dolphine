@@ -1,7 +1,7 @@
 FROM alpine:3.20
 
 # bash for the script; awk already comes with alpine (busybox)
-RUN apk add --no-cache bash && adduser -D -u 1000 brain
+RUN apk add --no-cache bash tzdata && adduser -D -u 1000 brain
 
 WORKDIR /app
 COPY brain.sh .

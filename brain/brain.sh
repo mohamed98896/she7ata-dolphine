@@ -77,6 +77,7 @@ predict() {
       if (t[i] < tlast - win * 60) continue
       x = (t[i] - tlast) / 60
       k++; sx += x; sxx += x * x
+      if (k == 1) span = -x                    # minutes between the oldest line in the window and now
       cs += cpu[i]
       ms += mem[i];  mxy += x * mem[i]
       ds += disk[i]; dxy += x * disk[i]
@@ -90,9 +91,15 @@ predict() {
     # 4) MEM and DISK -> least-squares straight line, extended HORIZON_MIN minutes ahead
     m_slope = (k * mxy - sx * ms) / den        # % per minute
     m_now   = (ms - m_slope * sx) / k          # the line value at x = 0 (now)
-    m_pred  = m_now + m_slope * hz
     d_slope = (k * dxy - sx * ds) / den
     d_now   = (ds - d_slope * sx) / k
+
+    # with too little history, small wiggles look like a steep trend:
+    # until we have half a window, assume "no trend" (prediction = average now)
+    learning = (span < win / 2)
+    if (learning) { m_slope = 0; d_slope = 0; m_now = ms / k; d_now = ds / k }
+
+    m_pred  = m_now + m_slope * hz
     d_pred  = d_now + d_slope * hz
     if (m_pred > 100) m_pred = 100; if (m_pred < 0) m_pred = 0
     if (d_pred > 100) d_pred = 100; if (d_pred < 0) d_pred = 0
@@ -100,6 +107,7 @@ predict() {
     # 5) decide; checked from least to most serious, so the most serious reason wins
     mood = "OK"
     reason = sprintf("nothing crosses a limit in the next %d min", hz)
+    if (learning) reason = sprintf("still learning: only %.0f min of history, no trend yet", span)
     if (cpu_avg > cpu_mean + 2 * cpu_sd)
       reason = sprintf("OK, but CPU (%.0f%%) is unusually high compared to normal (%.0f%%)", cpu_avg, cpu_mean)
     if (cpu_avg >= cpu_lim) {
