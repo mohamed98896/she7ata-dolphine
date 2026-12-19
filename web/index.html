@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sh7ata the dolphin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mood="happy">
+
+  <!-- the sea in the background: two waves that move -->
+  <div class="wave wave1"></div>
+  <div class="wave wave2"></div>
+
+  <header>
+    <h1>Sh7ata <span class="sub">the system dolphin</span></h1>
+    <button id="soundBtn" type="button">Wake Sh7ata (turn on sound)</button>
+  </header>
+
+  <main>
+    <!-- the pet -->
+    <section class="card pet">
+      <div class="bubble" id="sentence">Loading...</div>
+      <pre class="face" id="face">~(._.)></pre>
+      <div class="mood-name" id="moodName">...</div>
+      <div class="why" id="why"></div>
+      <div class="stale" id="stale" hidden>No new data from the collector. Is it running?</div>
+    </section>
+
+    <!-- all seven moods, the current one is highlighted -->
+    <section class="card">
+      <h2>Moods</h2>
+      <div class="moods" id="moods"></div>
+    </section>
+
+    <!-- live numbers -->
+    <section class="card">
+      <h2>Live numbers <span class="small" id="updated"></span></h2>
+      <div class="metrics">
+        <div class="metric"><span class="label">CPU</span><span class="value" id="cpu">-</span><div class="bar"><div id="cpuBar"></div></div></div>
+        <div class="metric"><span class="label">Memory</span><span class="value" id="mem">-</span><div class="bar"><div id="memBar"></div></div></div>
+        <div class="metric"><span class="label">Disk</span><span class="value" id="disk">-</span><div class="bar"><div id="diskBar"></div></div></div>
+        <div class="metric"><span class="label">Load (1 min)</span><span class="value" id="load">-</span></div>
+        <div class="metric"><span class="label">Temperature</span><span class="value" id="temp">-</span></div>
+        <div class="metric"><span class="label">Zombies</span><span class="value" id="zombies">-</span></div>
+      </div>
+    </section>
+
+    <!-- last 30 minutes as a small chart -->
+    <section class="card">
+      <h2>Last 30 minutes <span class="small"><b class="k-cpu">CPU</b> <b class="k-mem">Memory</b></span></h2>
+      <canvas id="chart" width="600" height="160"></canvas>
+    </section>
+
+    <!-- what the brain predicts -->
+    <section class="card">
+      <h2>Brain: next 30 minutes</h2>
+      <div id="prediction" class="prediction">No prediction yet.</div>
+    </section>
+
+    <!-- last 5 alerts -->
+    <section class="card">
+      <h2>Last 5 alerts</h2>
+      <ul id="alerts" class="alerts"><li>No alerts yet.</li></ul>
+    </section>
+  </main>
+
+  <footer><a href="report.html">Report of the last hour</a></footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
